@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redeemed Warrior Builder</title>
+<meta name="description" content="Describe your app idea in plain English and get a complete, beginner-friendly app blueprint from Redeemed Warrior AI.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b27; --panel2:#1c2333; --line:#2a3247;
+    --text:#e8ecf4; --muted:#8b94a8; --gold:#e8b44c; --gold2:#f5cf7a;
+    --purple:#7c5cff; --ok:#4cc38a; --err:#ff6b6b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh}
+  a{color:var(--gold2)}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 18px 80px}
+  header{text-align:center;padding:34px 0 10px}
+  .shield{font-size:44px}
+  h1{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:.5px;margin-top:6px}
+  h1 .gold{color:var(--gold)}
+  .tag{color:var(--muted);margin-top:6px;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+  .card h2{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#111;font-weight:800;font-size:14px;flex:none}
+  textarea,input[type=text],input[type=password]{
+    width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:12px 14px;font-size:15px;font-family:inherit;resize:vertical}
+  textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold),#d99a2b);color:#161616;font-weight:700;font-size:15px;
+    padding:12px 22px;border-radius:10px;transition:transform .08s,filter .15s}
+  .btn:hover{filter:brightness(1.08)} .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+  .btn.small{padding:7px 14px;font-size:13px;border-radius:8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--muted);font-size:13px}
+  .error{background:#3a1d20;border:1px solid #6e2a2e;color:#ffb3b3;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px;white-space:pre-wrap}
+  .status{margin-top:10px;font-size:14px;color:var(--gold2)}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* Blueprint output */
+  .blueprint{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:14px;font-size:15px;overflow-wrap:break-word}
+  .blueprint h1{font-size:22px;margin:18px 0 8px}.blueprint h1:first-child{margin-top:0}
+  .blueprint h2{font-size:17px;color:var(--gold2);margin:18px 0 6px}
+  .blueprint h3{font-size:15px;margin:14px 0 4px}
+  .blueprint ul,.blueprint ol{margin:6px 0 10px 22px}
+  .blueprint li{margin:3px 0}
+  .blueprint p{margin:8px 0}
+  .blueprint code{background:#0a0e16;padding:1px 6px;border-radius:5px;font-size:13px}
+  .blueprint strong{color:var(--gold2)}
+  /* Projects */
+  .proj{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+  .proj .name{font-weight:600;cursor:pointer}
+  .proj .name:hover{color:var(--gold2)}
+  .proj .when{color:var(--muted);font-size:12px}
+  .empty{color:var(--muted);font-size:14px;margin-top:10px}
+  dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;max-width:460px;width:92%}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog h3{margin-bottom:12px}
+  dialog label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+  footer .cross{color:var(--gold)}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="shield">&#128737;&#65039;</div>
+    <h1>Redeemed <span class="gold">Warrior</span> Builder</h1>
+    <p class="tag">Describe your app idea in plain English. Get a complete blueprint you can actually build.</p>
+  </header>
+
+  <!-- Step 1: idea -->
+  <section class="card">
+    <h2><span class="step-num">1</span> Your app idea</h2>
+    <textarea id="idea" rows="4" placeholder="Example: A booking app for my barbershop where customers pick a time and I see my week at a glance..."></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="buildBtn" onclick="buildPlan()">&#9889; Build my blueprint</button>
+      <button class="btn ghost" onclick="openSettings()">&#9881;&#65039; Settings</button>
+    </div>
+    <div id="buildStatus" class="status hide"></div>
+    <div id="buildError" class="error hide"></div>
+  </section>
+
+  <!-- Step 2: blueprint -->
+  <section class="card hide" id="resultCard">
+    <h2><span class="step-num">2</span> Your blueprint
+      <span class="row" style="margin-left:auto">
+        <button class="btn ghost small" onclick="saveProject()">&#128190; Save</button>
+        <button class="btn ghost small" onclick="downloadProject()">&#11015;&#65039; Download .md</button>
+      </span>
+    </h2>
+    <div class="blueprint" id="blueprint"></div>
+    <h2 style="margin-top:22px"><span class="step-num">3</span> Refine it with the AI</h2>
+    <textarea id="followUp" rows="2" placeholder="Ask for changes... e.g. Make it simpler, add a prayer wall, or write the build steps for Google Sheets instead."></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="refineBtn" onclick="refine()">&#128172; Send</button>
+      <span class="muted">The AI remembers your blueprint in this conversation.</span>
+    </div>
+    <div id="refineStatus" class="status hide"></div>
+    <div id="refineError" class="error hide"></div>
+    <div class="blueprint hide" id="refineOut"></div>
+  </section>
+
+  <!-- My projects -->
+  <section class="card">
+    <h2>&#128218; My projects <span class="muted">(saved on this device)</span></h2>
+    <div id="projList"></div>
+  </section>
+
+  <footer>
+    <span class="cross">&#10013;</span> Redeemed Warrior Builder &middot; Powered by Redeemed Warrior AI &middot; <a href="https://redeemedwarrior.store" target="_blank" rel="noopener">redeemedwarrior.store</a>
+  </footer>
+</div>
+
+<!-- Settings dialog -->
+<dialog id="settings">
+  <h3>&#9881;&#65039; Settings</h3>
+  <label for="cfgUrl">AI API address (your Render URL)</label>
+  <input type="text" id="cfgUrl" placeholder="https://your-ai-api.onrender.com">
+  <label for="cfgKey">API key (optional &mdash; only if your API requires one)</label>
+  <input type="password" id="cfgKey" placeholder="Leave empty if public">
+  <div class="row" style="margin-top:18px">
+    <button class="btn" onclick="saveSettings()">Save</button>
+    <button class="btn ghost" onclick="document.getElementById('settings').close()">Cancel</button>
+  </div>
+  <p class="muted" style="margin-top:14px">Stored only in this browser (localStorage). Nothing is sent anywhere except to your own AI API.</p>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+
+  var DEFAULT_URL = 'https://redeemed-warrior-ai-api.onrender.com';
+  var LS_CFG = 'rw_builder_cfg', LS_PROJ = 'rw_builder_projects';
+
+  function cfg(){
+    try { var c = JSON.parse(localStorage.getItem(LS_CFG) || '{}'); } catch(e){ var c = {}; }
+    return { url: (c.url || DEFAULT_URL).replace(/\/+$/,''), key: c.key || '' };
+  }
+  function openSettings(){
+    var c = cfg();
+    document.getElementById('cfgUrl').value = c.url;
+    document.getElementById('cfgKey').value = c.key;
+    document.getElementById('settings').showModal();
+  }
+  function saveSettings(){
+    localStorage.setItem(LS_CFG, JSON.stringify({
+      url: document.getElementById('cfgUrl').value.trim() || DEFAULT_URL,
+      key: document.getElementById('cfgKey').value.trim()
+    }));
+    document.getElementById('settings').close();
+  }
+
+  function api(path, body){
+    var c = cfg();
+    var headers = { 'Content-Type': 'application/json' };
+    if (c.key) headers['Authorization'] = 'Bearer ' + c.key;
+    return fetch(c.url + path, {
+      method: 'POST', headers: headers, body: JSON.stringify(body)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if (!res.ok) {
+          var msg = (data && data.error && data.error.message) || ('Request failed (' + res.status + ')');
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  /* --- tiny safe markdown renderer --- */
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function inline(s){
+    return esc(s)
+      .replace(/`([^`]+)`/g,'<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function md(text){
+    var lines = esc(String(text || '').replace(/\r\n/g,'\n')).split('\n');
+    var out = [], list = null;
+    function closeList(){ if (list){ out.push('</' + list + '>'); list = null; } }
+    for (var i = 0; i < lines.length; i++){
+      var L = lines[i], t = L.trim();
+      var m;
+      if (!t){ closeList(); continue; }
+      if ((m = t.match(/^(#{1,6})\s+(.*)$/))){ closeList(); out.push('<h' + Math.min(m[1].length,3) + '>' + inline(m[2]) + '</h' + Math.min(m[1].length,3) + '>'); }
+      else if ((m = t.match(/^[-*]\s+(.*)$/))){ if (list !== 'ul'){ closeList(); out.push('<ul>'); list='ul'; } out.push('<li>' + inline(m[1]) + '</li>'); }
+      else if ((m = t.match(/^\d+[.)]\s+(.*)$/))){ if (list !== 'ol'){ closeList(); out.push('<ol>'); list='ol'; } out.push('<li>' + inline(m[1]) + '</li>'); }
+      else { closeList(); out.push('<p>' + inline(t) + '</p>'); }
+    }
+    closeList();
+    return out.join('\n');
+  }
+
+  var state = { idea: '', blueprint: '', conversationId: null };
+
+  function show(id, on){ document.getElementById(id).classList.toggle('hide', !on); }
+  function status(id, msg, spin){
+    var el = document.getElementById(id);
+    el.innerHTML = (spin ? '<span class="spinner"></span> ' : '') + msg;
+    show(id, !!msg);
+  }
+
+  window.buildPlan = function(){
+    var idea = document.getElementById('idea').value.trim();
+    var err = document.getElementById('buildError');
+    show('buildError', false); show('refineError', false);
+    if (!idea){ status('buildStatus', 'Please describe your app idea first.'); return; }
+    document.getElementById('buildBtn').disabled = true;
+    status('buildStatus', 'The AI is designing your app. This can take up to a minute...', true);
+    api('/api/apps/plan', { idea: idea }).then(function(data){
+      state.idea = idea;
+      state.blueprint = data.blueprint || '';
+      state.conversationId = null;
+      document.getElementById('blueprint').innerHTML = md(state.blueprint);
+      show('resultCard', true);
+      status('buildStatus', '');
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }).catch(function(e){
+      status('buildStatus', '');
+      err.textContent = e.message;
+      show('buildError', true);
+    }).finally(function(){
+      document.getElementById('buildBtn').disabled = false;
+    });
+  };
+
+  window.refine = function(){
+    var msg = document.getElementById('followUp').value.trim();
+    show('refineError', false);
+    if (!msg){ status('refineStatus', 'Type what you would like to change first.'); return; }
+    document.getElementById('refineBtn').disabled = true;
+    status('refineStatus', 'Thinking...', true);
+    var body = { message: msg };
+    if (state.conversationId) body.conversationId = state.conversationId;
+    api('/api/chat', body).then(function(data){
+      state.conversationId = data.conversationId || state.conversationId;
+      var reply = data.reply || data.content || data.message || '(No reply)';
+      document.getElementById('followUp').value = '';
+      var out = document.getElementById('refineOut');
+      out.innerHTML = md(reply);
+      show('refineOut', true);
+      status('refineStatus', '');
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }).catch(function(e){
+      status('refineStatus', '');
+      document.getElementById('refineError').textContent = e.message;
+      show('refineError', true);
+    }).finally(function(){
+      document.getElementById('refineBtn').disabled = false;
+    });
+  };
+
+  /* --- projects (localStorage) --- */
+  function projects(){ try { return JSON.parse(localStorage.getItem(LS_PROJ) || '[]'); } catch(e){ return []; } }
+  function renderProjects(){
+    var list = projects(), el = document.getElementById('projList');
+    if (!list.length){ el.innerHTML = '<p class="empty">Nothing saved yet. Build a blueprint and tap Save.</p>'; return; }
+    el.innerHTML = '';
+    list.forEach(function(p){
+      var row = document.createElement('div'); row.className = 'proj';
+      var left = document.createElement('div');
+      var name = document.createElement('div'); name.className = 'name'; name.textContent = p.idea.slice(0, 60) || 'Untitled project';
+      name.onclick = function(){ openProject(p); };
+      var when = document.createElement('div'); when.className = 'when'; when.textContent = new Date(p.saved).toLocaleString();
+      left.appendChild(name); left.appendChild(when);
+      var del = document.createElement('button'); del.className = 'btn ghost small'; del.textContent = 'Delete';
+      del.onclick = function(){
+        localStorage.setItem(LS_PROJ, JSON.stringify(projects().filter(function(x){ return x.saved !== p.saved; })));
+        renderProjects();
+      };
+      row.appendChild(left); row.appendChild(del);
+      el.appendChild(row);
+    });
+  }
+  function openProject(p){
+    state.idea = p.idea; state.blueprint = p.blueprint; state.conversationId = null;
+    document.getElementById('idea').value = p.idea;
+    document.getElementById('blueprint').innerHTML = md(p.blueprint);
+    show('resultCard', true);
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+  }
+  window.saveProject = function(){
+    var list = projects();
+    list.unshift({ idea: state.idea, blueprint: state.blueprint, saved: Date.now() });
+    localStorage.setItem(LS_PROJ, JSON.stringify(list.slice(0, 50)));
+    renderProjects();
+    status('buildStatus', 'Saved to My projects.');
+    setTimeout(function(){ status('buildStatus', ''); }, 2500);
+  };
+  window.downloadProject = function(){
+    var blob = new Blob(['# App Idea\n' + state.idea + '\n\n' + state.blueprint], { type: 'text/markdown' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'redeemed-warrior-blueprint.md';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  renderProjects();
+  document.getElementById('idea').addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') buildPlan();
+  });
+})();
+</script>
+</body>
+</html>
